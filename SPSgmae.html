@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        *{
+            margin:0%;
+            padding: 0%;
+        }
+        html,body{
+            height:100%;
+            width:100%;
+        }
+        main{
+            height: 100%;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            justify-content: center;
+            background-color: black;
+            transform:rotate(10 deg);
+        }
+        img{
+            height:150px;
+            width: 150px;
+            object-fit: cover;
+            object-fit: cover;
+            
+            
+        }
+        #button{
+            display: flex;
+            margin: 20px;
+        }
+        button{
+            margin: 20px;
+        }
+        button:hover{
+            border-color: white;
+             box-shadow: 0 0 15px rgb(245, 244, 244);
+           
+            
+        }
+        #stone:hover{
+            height: 200px;
+            width: 200px;
+            transition: all 1s ease-in-out;
+        }
+        #paper:hover{
+            height: 200px;
+            width: 200px;
+             transition: all 1s ease-in-out;
+        }
+        #scissor:hover{
+            height: 200px;
+            width: 200px;
+             transition: all 1s ease-in-out;
+        }
+        #Reset{
+            padding: 10px 40px;
+            font-weight: bold;
+            font-size: large;
+            background-color: rgb(255, 255, 255);
+        }
+        #Reset:hover{
+            padding:20px 60px;
+        }
+        #Display{
+            height: 250px;
+            width: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: large;
+            font-weight: bold;
+            margin: 10px;
+            background-color: rgb(251, 249, 251);
+            border-radius: 20px;
+            box-shadow: 0 0 25px rgb(41, 0, 40);
+        
+        }
+        h1{
+            color:white
+        }
+    
+
+        
+        
+    </style>
+    <title>Stone paper scissor game</title>
+</head>
+<body>
+    <main>
+        <h1>Stone Paper Scissor Game.</h1>
+        <div id="button">
+            <button onclick="let computerChoice=generateComputerChoice();
+            let resultMsg=generateResult('Stone',computerChoice);
+            let result=showResult('Stone',computerChoice,resultMsg);
+            ">
+            <img id="stone" src="https://th.bing.com/th/id/OIP.CFxf6f0JG4l6FvDChh6XjQHaHa?w=199&h=199&c=7&r=0&o=5&dpr=1.3&pid=1.7" alt="100px"> 
+        </button>
+        <button onclick=" computerChoice=generateComputerChoice();
+             resultMsg=generateResult('Paper',computerChoice);
+              result=showResult('Paper',computerChoice,resultMsg);
+             
+            ">
+            <img id="paper" src="https://attic.sh/teted1opa7e6nzv4vx21qkjnln8o" alt="100px">
+        </button>
+        <button onclick=" computerChoice=generateComputerChoice();
+             resultMsg=generateResult('Scissor',computerChoice);
+             result=showResult('Scissor',computerChoice,resultMsg);
+            ">
+            <img id="scissor" src="https://th.bing.com/th/id/OIP.Q_ehzfSprC0eGGyaLZ7vwAHaHa?w=164&h=180&c=7&r=0&o=5&dpr=1.3&pid=1.7" alt="100px">
+        </button>
+        </div>
+        <button id="Reset" onclick="localStorage.clear();
+        resetScore(scoreStr);
+
+        ">Reset</button>
+
+        <div id="Display">
+            <div id="user"></div>
+        <div id="computer"></div>
+        <div id="result"></div>
+        <div id="score"></div></div>
+    </main>
+
+</body>
+<script>
+let scoreStr=localStorage.getItem('Score');
+let score;
+resetScore(scoreStr);
+
+function resetScore(scoreStr){
+ score=JSON.parse(scoreStr)||{
+        win: 0,
+        lost:0,
+        tie: 0,
+        
+    };
+
+
+score.displayScore=function(){
+            return`win: ${score.win}, lost: ${score.lost}, tie: ${score.tie}`;
+        };
+        showResult();
+    }
+    function generateComputerChoice(){
+        let randomNumber=Math.random()*3;
+       
+        if(randomNumber>0 && randomNumber<=1){
+            return "Stone";
+        }
+        else if(randomNumber>1 && randomNumber<=2){
+            return "Paper";
+        }
+        else{
+            return "Scissor";
+        }
+
+    }
+    function generateResult(UserChoice,computerChoice){
+        if(UserChoice==="Stone"){
+            if(computerChoice==UserChoice){
+                
+                score.tie++;
+                return `it's a tie`;
+                
+            }
+            else if(computerChoice=="Paper"){
+                score.lost++;
+                return 'computer has won';
+                
+            }
+            else {
+                score.win++;
+                return 'user won 🏆';
+                
+            }
+        }
+        else if(UserChoice=="Paper"){
+            if(computerChoice==UserChoice){
+                score.win++;
+
+                return `it's a tie`;
+            }
+            else if(computerChoice=="Scissor"){
+                 score.lost++;
+                return  'computer has won';
+               
+            }
+            else {
+                score.win++;
+                return  'user won 🏆';
+                
+            }
+        }
+        else (UserChoice==="Scissor")
+        {
+            if(computerChoice==UserChoice){
+                score.tie++;
+                return  `it's a tie`;
+                
+            }
+            else if(computerChoice=="Stone"){
+                score.lost++;
+                return 'computer has won';
+                
+            }
+            else {
+                 score.win++;
+                return 'user won 🏆';
+               
+            }
+        }
+        
+    }
+    function showResult(UserChoice,computerChoice,resultMsg){
+    localStorage.setItem('Score',JSON.stringify(score));
+        console.log(score);
+        document.querySelector('#user').innerText=
+        UserChoice!==undefined?`You have chosen ${UserChoice}`:'';
+        document.querySelector('#computer').innerText=
+        computerChoice!==undefined?`Computer choice is ${computerChoice}`:'';
+        document.querySelector('#result').innerText=
+        resultMsg!==undefined?`${resultMsg}`:'';
+         document.querySelector('#score').innerText=` score:${score.displayScore()}`;
+    }
+        
+</script>
+</html>
